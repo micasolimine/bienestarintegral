@@ -1,0 +1,141 @@
+import React from "react";
+
+// Contenido extraído del PDF "Catálogo Flores de Bach"
+const content = {
+  siteTitle: "Catálogo Flores de Bach — Marcela Junco · Bienestar Integral",
+  nav: ["Inicio", "Asesoramiento", "Personalizados", "Universales", "Contacto"],
+  hero: {
+    eyebrow: "Bienestar Integral",
+    title: "Descubrí cómo las Flores de Bach pueden ayudarte en tu camino hacia el bienestar personal y emocional.",
+    subtitle: "Consultas personalizadas y preparados universales diseñados para acompañarte y armonizar tus emociones.",
+    cta: "Agendá tu consulta",
+    image: "/assets/hero-flores.jpg",
+  },
+  sections: [
+    {
+      id: "asesoramiento",
+      title: "Asesoramiento personalizado",
+      paragraph:
+        "Consiste en una sesión personalizada de 40 minutos por videollamada, cada 15 días, junto con un frasco de 30 ml con esencias especialmente formuladas. Incluye una guía de uso práctica, con indicaciones claras para aprovechar al máximo todos sus beneficios.",
+      images: ["/assets/asesoramiento.jpg"],
+      price: "$40.000",
+    },
+    {
+      id: "personalizados",
+      title: "Preparados personalizados",
+      paragraph:
+        "Cada esencia está diseñada para equilibrar tus emociones y ayudarte a encontrar la armonía interior que tanto deseas. Incluye una guía de uso práctica con indicaciones claras.",
+      images: ["/assets/personalizados.jpg"],
+      price: "$40.000",
+    },
+    {
+      id: "universales",
+      title: "Preparados universales",
+      paragraph:
+        "Fórmulas listas para acompañar situaciones comunes de la vida cotidiana. Frasco de 30 ml: $25.000.",
+      images: [],
+      products: [
+        { name: "Calma interior", desc: "Ansiedad y estrés" },
+        { name: "Dulces Sueños", desc: "Insomnio y descanso reparador" },
+        { name: "Abrazo al corazón", desc: "Duelos y pérdidas" },
+        { name: "Brillas con luz propia", desc: "Autoestima y amor propio" },
+        { name: "Renovarse es vivir", desc: "Adelgazar, dejar de fumar, cambio de hábitos" },
+        { name: "Fluir con la vida", desc: "Cambios importantes (mudanzas, divorcios, jubilación, nido vacío)" },
+        { name: "Armonía infantil", desc: "Niños con miedo, adaptación escolar, berrinches" },
+        { name: "Crisis femeninas", desc: "Etapas de la vida, adolescencia, maternidad, menopausia" },
+      ],
+    },
+  ],
+  footer: {
+    text: "© 2025 Marcela Junco — Bienestar Integral",
+    instagram: "@bienestarintegral.mj",
+    whatsapp: "011 3598-3048",
+  },
+};
+
+export default function FloresDeBachSite() {
+  return (
+    <div className="min-h-screen bg-white text-gray-900 antialiased">
+      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{content.siteTitle}</h1>
+        <nav className="hidden md:flex gap-6 text-sm">
+          {content.nav.map((n) => (
+            <a key={n} href={`#${n.toLowerCase()}`} className="hover:underline">
+              {n}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        {/* HERO */}
+        <section className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-16">
+          <div>
+            <p className="text-sm uppercase tracking-wide text-gray-500">{content.hero.eyebrow}</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">{content.hero.title}</h2>
+            <p className="mt-4 text-gray-700">{content.hero.subtitle}</p>
+            <div className="mt-6">
+              <a href="#asesoramiento" className="inline-block px-6 py-3 rounded-2xl bg-black text-white text-sm font-semibold shadow">
+                {content.hero.cta}
+              </a>
+            </div>
+          </div>
+          <div className="order-first md:order-last">
+            <div className="w-full aspect-[4/3] bg-gray-100 rounded-2xl overflow-hidden flex items-center justify-center">
+              <img src={content.hero.image} alt="Hero" className="object-cover w-full h-full" />
+            </div>
+          </div>
+        </section>
+
+        {/* SECCIONES */}
+        {content.sections.map((sec) => (
+          <section key={sec.id} id={sec.id} className="max-w-6xl mx-auto px-6 py-12 border-t">
+            <h3 className="text-2xl font-semibold">{sec.title}</h3>
+            <p className="mt-4 text-gray-700">{sec.paragraph}</p>
+            {sec.price && <p className="mt-2 font-medium">Precio: {sec.price}</p>}
+            {sec.images?.length > 0 && (
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                {sec.images.map((img, i) => (
+                  <div key={i} className="rounded-xl overflow-hidden bg-gray-100 aspect-[4/3]">
+                    <img src={img} alt={`${sec.title} ${i + 1}`} className="object-cover w-full h-full" />
+                  </div>
+                ))}
+              </div>
+            )}
+            {sec.products && (
+              <ul className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {sec.products.map((p, i) => (
+                  <li key={i} className="p-4 bg-gray-50 rounded-xl border">
+                    <h4 className="font-semibold">{p.name}</h4>
+                    <p className="text-sm text-gray-600">{p.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        {/* CONTACTO */}
+        <section id="contacto" className="max-w-6xl mx-auto px-6 py-12 border-t">
+          <h3 className="text-2xl font-semibold">Contacto</h3>
+          <p className="mt-4 text-gray-700">Instagram: {content.footer.instagram}</p>
+          <p className="mt-2 text-gray-700">WhatsApp: {content.footer.whatsapp}</p>
+        </section>
+      </main>
+
+      <footer className="border-t mt-12">
+        <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-gray-600 flex items-center justify-between">
+          <div>{content.footer.text}</div>
+          <div className="hidden md:flex gap-4">
+            <a href="https://instagram.com/bienestarintegral.mj" target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            <a href="https://wa.me/541135983048" target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
